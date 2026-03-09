@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Swaminarayan University | Home</title>
+
+    <style>
+
+
+ /* ================= PREMIUM TOP BAR ================= */
+
+.topbar {
+    position: relative;
+    top: 0;
+    z-index: 2000;
+    width: 100%;
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(270deg, #4c3b8f, #1e3a8a, #f59e0b);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Gradient Animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Left Section */
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.follow-text {
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Social Icons */
+.social-icon {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    transition: 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.social-icon:hover {
+    background: white;
+    color: #4c3b8f;
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Right Section */
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contact-item:hover {
+    color: #ffd700;
+    transform: translateY(-2px);
+}
+.contact-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255,255,255,0.4);
+}
+
+/* Slide-down Animation */
+.topbar {
+    animation: slideDown 0.8s ease forwards, gradientMove 8s ease infinite;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .topbar-right {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contact-divider {
+        display: none;
+    }
+}
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+        }
+
+
+
+        /* ---------------- NAVBAR ---------------- */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 90px;
+            width: 260px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #1e293b;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-link {
+            text-decoration: none;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .menu-text {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: -5px;
+        }
+
+        .menu-icon {
+            font-size: 30px;
+        }
+
+        .menu-link:hover {
+            color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        
+        /* ---------------- HERO IMAGE SECTION ---------------- */
+
+     .hero-section {
+    width: 100%;
+    display: grid;
+    /* 4 columns on desktop */
+    grid-template-columns: repeat(4, 1fr); 
+    background: #000;
+    /* Increased height: now takes 85% of the screen height */
+    height: 85vh; 
+    min-height: 600px; /* Ensures it never feels "squashed" */
+    overflow: hidden;
+}
+
+.hero-box {
+    position: relative;
+    overflow: hidden;
+    height: 100%; /* Fill the 85vh height */
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,0.1); /* Subtle separator */
+}
+
+.hero-box:last-child {
+    border-right: none;
+}
+
+.hero-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Professional crop focusing on the subject */
+    object-position: top; /* Ensures faces are prioritized if the image is very tall */
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* Pro Hover Effect */
+.hero-box:hover img {
+    transform: scale(1.08);
+    filter: brightness(80%);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 60px 20px 40px; /* Increased padding for a taller feel */
+    text-align: center;
+    color: white;
+    z-index: 2;
+    /* Richer gradient for a high-end look */
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+    transition: all 0.4s ease;
+}
+
+.overlay h2 {
+    font-size: 1.4rem; /* Larger, clearer headers */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.overlay p {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #f59e0b; /* Using your Amber/Gold accent color */
+    letter-spacing: 1px;
+}
+
+
+
+
+
+
+
+/* ================= PROFESSIONAL FACULTY SLIDER ================= */
+
+.slider-wrapper {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+.slider-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.faculties-container {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.5s ease;
+}
+
+/* Desktop - 4 Cards */
+.faculty-card {
+    flex: 0 0 calc(25% - 22.5px);
+}
+
+/* Tablet - 2 Cards */
+@media (max-width: 992px) {
+    .faculty-card {
+        flex: 0 0 calc(50% - 15px);
+    }
+}
+
+/* Mobile - 1 Card */
+@media (max-width: 576px) {
+    .faculty-card {
+        flex: 0 0 100%;
+    }
+}
+.faculties-section {
+    padding: 100px 5%;
+    background: radial-gradient(circle at top, #ffffff 0%, #f8fafc 100%);
+    text-align: center;
+}
+
+.faculties-section h2 {
+    font-size: 36px;
+    color: #0f172a;
+    margin-bottom: 60px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+}
+
+/* Elegant Underline */
+.faculties-section h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, #1e3a8a, #f59e0b);
+    margin: 15px auto 0;
+    border-radius: 10px;
+}
+
+
+ .faculty-card {
+    width: 225px;  /* Uniform width */
+    height: 360px; /* Uniform height */
+    background: rgb(246, 247, 248);
+    padding: 30px 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Remove underline from <a> */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #edf2f7; 
+
+}
+
+.faculty-card h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Slider Buttons - Centered horizontally in the wrapper padding */
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-btn:hover {
+    background: #f59e0b;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+.faculty-icon {
+    width: 120px;
+    height: 120px;
+    margin: 30px auto;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+
+    font-size: 45px;
+   background: rgb(246, 247, 248);
+
+    transition: 0.4s ease;
+}
+
+ .faculty-card:hover .faculty-icon {
+    transform: scale(1.15) rotate(8deg);
+    background: linear-gradient(135deg,#1e3a8a,#f59e0b);
+    color: #fff;
+}
+
+/* ================= FACULTY SECTION RESPONSIVE FIX ================= */
+
+/* Desktop view logic */
+@media (min-width: 993px) {
+    .slider-viewport {
+        overflow: hidden;
+    }
+}
+
+/* Mobile & Tablet Fix: Enable Touch Scroll */
+@media (max-width: 992px) {
+    .slider-wrapper {
+        padding: 0; /* Remove side padding used for arrows */
+    }
+
+    .slider-viewport {
+        overflow-x: auto; /* Enable touch horizontal scroll */
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch; /* Momentum scroll for iOS */
+        padding: 20px 0;
+        scrollbar-width: none; /* Hide scrollbar for Firefox */
+    }
+
+    /* Hide scrollbar for Chrome/Safari */
+    .slider-viewport::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Hide Navigation Arrows on Mobile/Tablet */
+    .slide-btn {
+        display: none !important;
+    }
+
+    /* Force row to stay horizontal and disable JS sliding */
+    .faculties-container {
+        display: flex !important;
+        width: max-content;
+        transform: none !important; /* Prevents button logic from snapping the view */
+        padding-left: 20px;
+        padding-right: 20px;
+        gap: 20px;
+    }
+
+    .faculty-card {
+        flex: 0 0 240px; /* Fixed width for consistent cards on mobile */
+        height: 320px; /* Adjusted height for mobile view */
+    }
+}
+/* New Mobile Touch Effect */
+@media (max-width: 992px) {
+    /* Trigger background color change on touch (active) */
+    .faculty-card:active .faculty-icon {
+        transform: scale(1.1) rotate(5deg);
+        background: linear-gradient(135deg, #1e3a8a, #f59e0b);
+        color: #fff;
+        transition: 0.2s ease; /* Faster transition for touch response */
+    }
+
+    /* Slight highlight on the whole card when tapped */
+    .faculty-card:active {
+        background-color: #f1f5f9;
+        border-color: #1e3a8a;
+        transform: translateY(-2px);
+        transition: 0.2s ease;
+    }
+}
+
+
+
+
+
+
+/* ================= OUR PROGRAMS ================= */
+.programs-section {
+    padding: 100px 5%;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.program-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+/* TABS */
+.program-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background: #e5e7eb;
+    padding: 10px;
+    border-radius: 50px;
+    margin-bottom: 60px;
+}
+
+.tab {
+    padding: 12px 30px;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.tab.active {
+    background: #f59e0b;
+    color: white;
+}
+
+.tab:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* CARD */
+.program-card {
+    flex: 0 0 calc(25% - 22.5px); /* Shows 4 cards per view */
+    min-width: 250px;
+    height: 250px; /* Uniform height for all cards */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+#all-row {
+    display: flex;
+    flex-wrap: nowrap; /* Forces one single horizontal line */
+    gap: 30px;
+}
+.program-card i {
+    font-size: 50px;
+    color: #f59e0b;
+    margin-bottom: 20px;
+}
+
+.program-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.program-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+/* Hide/Show Content */
+.program-content {
+    display: none;
+}
+
+.program-content.active {
+    display: block;
+}
+.program-slider {
+    overflow: hidden; /* Desktop view stays clipped */
+    width: 100%;
+    position: relative;
+    padding: 10px 0;
+}
+.program-slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.program-row {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.5s ease;
+}
+
+/* 4 cards desktop */
+.program-card {
+    flex: 0 0 calc(25% - 22.5px);
+    min-width: 250px; /* Prevents cards from getting too small */
+}
+
+
+/* Mobile & Tablet - Enable Touch Scroll */
+@media (max-width: 992px) {
+    .program-slider {
+        overflow-x: auto; /* Enable touch scroll */
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch; /* Smooth inertia on iOS */
+    }
+
+    /* Hide scrollbar for a clean look */
+    .program-slider::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .program-slider {
+        scrollbar-width: none;
+    }
+
+    /* Hide Arrows on Mobile */
+    .arrow {
+        display: none !important;
+    }
+
+    .program-row {
+        /* Remove the JS transform on mobile to allow natural scroll */
+        transform: none !important; 
+        width: max-content;
+        padding-left: 20px; /* Slight offset for first card */
+    }
+}
+
+.program-row {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+.program-card {
+    flex: 0 0 calc(25% - 22.5px);
+    min-width: 250px;
+    height: 250px;
+    background: white;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+/* 2 Cards for smaller Laptops */
+@media (max-width: 1200px) and (min-width: 993px) {
+    .program-card {
+        flex: 0 0 calc(50% - 15px);
+    }
+}
+
+/* 1.5 Cards on Mobile to show there is more to scroll */
+@media (max-width: 576px) {
+    .program-card {
+        flex: 0 0 75%;
+        min-width: unset;
+    }
+}
+
+/* ================= PROGRAM TABS MOBILE FIX ================= */
+
+@media (max-width: 768px) {
+    .program-tabs {
+        display: flex; /* Force display on mobile */
+        justify-content: flex-start; /* Align to left for scrolling */
+        overflow-x: auto; /* Enable horizontal swipe for tabs */
+        white-space: nowrap; /* Keep buttons in one line */
+        padding: 10px 15px;
+        gap: 10px;
+        border-radius: 0; /* Full width look on mobile */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .program-tabs::-webkit-scrollbar {
+        display: none; /* Keep it clean */
+    }
+
+    .tab {
+        padding: 8px 20px;
+        font-size: 13px;
+        flex-shrink: 0; /* Prevent buttons from squishing */
+    }
+    
+    /* Ensure the content sections are visible */
+    .program-content.active {
+        display: block !important;
+    }
+}
+
+/* Arrows */
+/* Update your .arrow class with these specific properties */
+.arrow {
+    position: absolute;
+    top: 50%; /* Position at vertical center */
+    transform: translateY(-50%); /* Offset by half its height to perfectly center */
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100; /* Ensure it stays above the cards */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.arrow.left { left: -22px; }
+.arrow.right { right: -22px; }
+.arrow:hover {
+    background: #f59e0b;
+}
+
+/* ================= PROGRAM TABS RESPONSIVE FIX ================= */
+
+.program-tabs {
+    display: flex;
+    justify-content: center; /* Centered on Desktop */
+    gap: 12px;
+    background: #e5e7eb;
+    padding: 10px;
+    border-radius: 50px;
+    margin-bottom: 40px;
+    width: 100%;
+    max-width: 1000px; /* Limits width on large screens */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Mobile & Tablet Fix (992px and below) */
+@media (max-width: 992px) {
+    .program-tabs {
+        justify-content: flex-start; /* Align to left for swiping */
+        overflow-x: auto; /* Enable horizontal swipe */
+        white-space: nowrap; /* Keep buttons in one line */
+        border-radius: 12px; /* Square edges look better on mobile */
+        padding: 12px 15px;
+        -webkit-overflow-scrolling: touch; /* Smooth swipe on iPhone */
+        scrollbar-width: none; /* Hide scrollbar for Firefox */
+    }
+
+    /* Hide scrollbar for Chrome/Safari */
+    .program-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab {
+        flex: 0 0 auto; /* Prevent buttons from shrinking */
+        padding: 10px 22px;
+        font-size: 14px;
+    }
+}
+@media (max-width: 768px) {
+    .programs-section {
+        padding: 60px 20px; /* Reduced padding for more screen space */
+    }
+
+    .program-title {
+        font-size: 26px; /* Smaller title for mobile */
+        margin-bottom: 30px;
+    }
+}
+
+/* ================= TOUCH SCROLL FOR ALL PROGRAM CATEGORIES ================= */
+
+/* Desktop view: Clip the overflow for the JS slider to work */
+@media (min-width: 993px) {
+    .program-slider {
+        overflow: hidden;
+    }
+}
+
+/* Mobile & Tablet Fix: Enable Touch Scroll for ALL categories */
+@media (max-width: 992px) {
+    .program-slider-wrapper {
+        display: block; /* Remove flex to let slider take full width */
+    }
+
+    .program-slider {
+        overflow-x: auto; /* Enable touch horizontal scroll */
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch; /* Momentum scroll for iOS */
+        padding: 10px 0 20px 0;
+        scrollbar-width: none; /* Hide scrollbar for Firefox */
+    }
+
+    /* Hide scrollbar for Chrome/Safari */
+    .program-slider::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Hide Navigation Arrows on Mobile/Tablet */
+    .arrow {
+        display: none !important;
+    }
+
+    /* Force rows to be horizontal and not wrap */
+    .program-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: max-content;
+        transform: none !important; /* Disable JS slider movement on mobile */
+        padding-left: 15px; /* Visual gutter for first card */
+        padding-right: 15px; /* Visual gutter for last card */
+    }
+
+    .program-card {
+        flex: 0 0 280px; /* Fixed width for cards on mobile */
+        margin-right: 15px;
+    }
+}
+
+
+
+
+
+
+/* ================= ACCREDITATION SECTION - IMAGE BACKGROUND ================= */
+
+.accreditation-section {
+    padding: 50px 0;
+    /* 1. Add your image here. The linear-gradient creates the dark blue tint */
+    background: linear-gradient(rgba(26, 54, 104, 0.8), rgba(26, 54, 104, 0.8)), 
+                url('OIP.jpg'); 
+    background-size: cover;
+    background-position: center;
+    /*background-attachment: fixed; /* This creates the professional parallax effect */
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.accreditation-section h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* The Slider Container */
+.logo-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+}
+
+/* The Moving Track */
+.logo-track {
+    display: flex;
+    width: max-content; /* Critical: Allows the row to extend beyond screen width */
+    gap: 80px; 
+    animation: infiniteScroll 40s linear infinite;
+}
+
+/* Pause when user hovers */
+.logo-slider:hover .logo-track {
+    animation-play-state: paused;
+}
+
+.logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+    text-align: center;
+}
+
+.logo-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.3s ease;
+}
+
+.logo-item p {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* Infinite Scroll Animation */
+@keyframes infiniteScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Animates to exactly half the track width */
+}
+
+
+
+
+
+
+/* ================= FOOTER STYLE ================= */
+
+.university-footer {
+    background: #0b2d5c;
+    color: white;
+    padding: 60px 5% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.footer-logo {
+    width: 220px;
+    margin-bottom: 20px;
+}
+
+.footer-col h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    position: relative;
+}
+
+.footer-col h3::after {
+    content: '';
+    width: 50px;
+    height: 3px;
+    background: orange;
+    display: block;
+    margin-top: 8px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #d1d5db;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: orange;
+    padding-left: 5px;
+}
+
+.contact-item {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.qr-code {
+    width: 180px;
+    border: 5px solid #1e3a8a;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+/* ---------------- PRO NAV & HERO GRID OPTIMIZATION ---------------- */
+
+/* Base Navbar Fixes */
+nav {
+    position: sticky; /* Changed from sticky to move with page */
+    top: 0;
+    z-index: 1000;
+    background: white;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+.logo img {
+    height: auto;
+    max-height: 80px; /* Limits size to prevent pushing nav height */
+    width: auto;
+    max-width: 240px;
+}
+
+/* 1. Laptop/Desktop Large (4 Columns) */
+.hero-section {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #000;
+    height: 85vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+/* 2. Tablet & Smaller Laptop (The 2x2 Proper Look) */
+@media (max-width: 1024px) {
+    nav {
+        height: 90px;
+        padding: 0 3%;
+    }
+
+    .logo img {
+        max-height: 60px;
+        max-width: 200px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    /* Hero switches to 2 columns here to prevent "thin strips" */
+    .hero-section {
+        grid-template-columns: repeat(2, 1fr);
+        height: auto; /* Grid items will now define the height */
+    }
+
+   .hero-box {
+       height: 50vh; /* Each row takes half the viewport height */  
+       min-height: 400px;
+       border-bottom: 1px solid rgba(255,255,255,0.1); 
+    } 
+}
+
+/* 3. Mobile Specific (768px and below) */
+@media (max-width: 768px) {
+    nav {
+        height: 80px;
+    }
+
+    /* Standard links hide into the toggle menu */
+    nav ul {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        text-align: center; 
+    }
+
+    nav ul.active {
+        display: flex; 
+    }
+
+    .logo img {
+        max-height: 50px;
+    }
+
+    /* Hero switches to full-width stack for mobile */
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-box {
+        height: 70vh; /* Taller focus on mobile */
+    }
+}
+    </style>
+</head>
+
+<body>
+ <!-- ================= TOP BAR ================= -->
+<!-- ================= PREMIUM TOP BAR ================= -->
+<div class="topbar">
+
+    <div class="topbar-left">
+        <span class="follow-text">Follow Us</span>
+
+        <a href="#" class="social-icon">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/swaminarayan_university?igsh=MWhlYTR1eG84cGo4dw==" class="social-icon">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://youtube.com/@swaminarayanuniversity7767?si=kA9QrT0Q2tl3cTHu" class="social-icon">
+            <i class="fab fa-youtube"></i>
+        </a>
+    </div>
+
+   <div class="topbar-right">
+
+    <a href="mailto:info@swaminarayanuniversity.ac.in" class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>info@swaminarayanuniversity.ac.in</span>
+    </a>
+
+    <div class="contact-divider"></div>
+
+    <a href="tel:+916357675561" class="contact-item">
+        <i class="fas fa-phone-alt"></i>
+        <span>+91 63576 75561/2/3</span>
+    </a>
+
+</div>
+</div>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            <img src="university.png" alt="University Logo">
+        </div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Academics.html">Academics</a></li>
+            <li><a href="Contact_us.html">Contact</a></li>
+            <li><a href="#">Kalol</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="dashboard.html" class="menu-link">
+                <span class="menu-text">Menu</span>
+                <span class="menu-icon">&#9776;</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- FULL WIDTH IMAGE ROW -->
+    <main class="hero-section">
+
+        <div class="hero-box">
+            <img src="president_ssvg.jpg" alt="President">
+            <div class="overlay">
+                <h2>President</h2>
+                <p>Swaminarayan University</p>
+            </div>
+        </div>
+
+        <div class="hero-box">
+            <img src="vc_ssvg.jpg" alt="Vice President">
+            <div class="overlay">
+                <h2>Vice President</h2>
+                <p>Swaminarayan University</p>
+            </div>
+        </div>
+
+        <div class="hero-box">
+            <img src="vicepresident_ssvg.jpg" alt="Vice President">
+            <div class="overlay">
+                <h2>Vice President</h2>
+                <p>Swaminarayan University</p>
+            </div>
+        </div>
+
+        <div class="hero-box">
+            <img src="swami.jpg" alt="Vice President">
+            <div class="overlay">
+                <h2>Vice President</h2>
+                <p>Swaminarayan University</p>
+            </div>
+        </div>
+
+        
+
+    </main>
+ <section class="faculties-section">
+    <h2>Our Skilled Faculties</h2>
+
+    <div class="slider-wrapper">
+        <button class="slide-btn prev" onclick="moveSlider(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        
+        <div class="slider-viewport">
+            <div class="faculties-container" id="facultySlider">
+                <a href="#" class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-gears"></i></div>
+                    <h3>Faculty of Engineering</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                   <div class="faculty-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Faculty of Commerce and Management</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-scale-balanced"></i></div>
+                    <h3>Faculty of Law</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                   <div class="faculty-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Faculty of IT & Computer Science</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                     <div class="faculty-icon"><i class="fas fa-pills"></i></div>
+                    <h3>Faculty of Pharmacy</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-pen-ruler"></i></div>
+                    <h3>Faculty of Design</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Faculty of Arts & Humanities</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                     <div class="faculty-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Faculty of Education</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                 <div class="faculty-icon"><i class="fas fa-stethoscope"></i></div>
+                    <h3>Faculty of Medicine</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-flask"></i></div>
+                    <h3>Faculty of Science</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                     <div class="faculty-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Faculty of Homeopathy</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                   <div class="faculty-icon"><i class="fas fa-user-nurse"></i></div>
+                    <h3>Faculty of Nursing</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                   <div class="faculty-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Faculty of Ayurvedic</h3>
+                </a>
+                <a href="#" class="faculty-card">
+                   <div class="faculty-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                    <h3>Faculty of Physiotherapy</h3>
+                </a>
+            </div>
+        </div>
+
+        <button class="slide-btn next" onclick="moveSlider(1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- ================= OUR PROGRAMS ================= -->
+<section class="programs-section">
+
+    <h2 class="program-title">OUR PROGRAMS</h2>
+
+    <div class="program-tabs">
+    <button class="tab active" onclick="showProgram('all', this)">All</button>
+    <button class="tab" onclick="showProgram('diploma', this)">Diploma</button>
+    <button class="tab" onclick="showProgram('ug', this)">Undergraduate</button>
+    <button class="tab" onclick="showProgram('pg', this)">Postgraduate</button>
+    <button class="tab" onclick="showProgram('Certificate', this)">Certificate</button>
+    <button class="tab" onclick="showProgram('phd', this)">Ph.D.</button>
+</div>
+
+<div class="program-content active" id="all">
+    <div class="program-slider-wrapper">
+        <button class="arrow left" onclick="slideCards('all', -1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="program-slider">
+            <div class="program-row" id="all-row">
+                <div class="program-card"><i class="fas fa-gears"></i><h3>Engineering</h3></div>
+                <div class="program-card"><i class="fas fa-pills"></i><h3>Pharmacy</h3></div>
+                <div class="program-card"><i class="fas fa-user-nurse"></i><h3>Nursing</h3></div>
+                <div class="program-card"><i class="fas fa-flask-vial"></i><h3>Science</h3></div>
+                <div class="program-card"><i class="fas fa-chart-line"></i><h3>Commerce & Management</h3></div>
+                <div class="program-card"><i class="fas fa-stethoscope"></i><h3>MBBS</h3></div>
+                <div class="program-card"><i class="fas fa-leaf"></i><h3>Ayurveda</h3></div>
+                <div class="program-card"><i class="fas fa-mortar-pestle"></i><h3>Homeopathy</h3></div>
+                <div class="program-card"><i class="fas fa-palette"></i><h3>Arts</h3></div>
+                <div class="program-card"><i class="fas fa-scale-balanced"></i><h3>Law</h3></div>
+                <div class="program-card"><i class="fas fa-laptop-code"></i><h3>IT & CS</h3></div>
+                <div class="program-card"><i class="fas fa-chalkboard-teacher"></i><h3>Education</h3></div>
+                <div class="program-card"><i class="fas fa-hand-holding-medical"></i><h3>Physiotherapy</h3></div>
+                <div class="program-card"><i class="fas fa-pen-ruler"></i><h3>Design and Communication</h3></div>
+                <div class="program-card"><i class="fas fa-stethoscope"></i><h3>Medicine</h3></div>
+                <div class="program-card"><i class="fas fa-spa"></i><h3>Yoga</h3></div>
+                <div class="program-card"><i class="fas fa-spa"></i><h3>Panchkarma Therapist</h3></div>
+            </div>
+        </div>
+        <button class="arrow right" onclick="slideCards('all', 1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+    <!-- Diploma Programs -->
+    <div class="program-content" id="diploma">
+        <div class="program-slider-wrapper">
+            <div class="program-slider">
+                <div class="program-row">
+                    <div class="program-card">
+                        <i class="fas fa-gears"></i>
+                        <h3>Engineering</h3>
+                    </div>
+
+                    <div class="program-card">
+                    <i class="fas fa-pills"></i>
+                        <h3>Pharmacy</h3>
+                    </div>
+
+                    <div class="program-card">
+                    <i class="fas fa-user-nurse"></i>
+                        <h3>Nursing</h3>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </div>
+
+    <!-- UG Programs -->
+   <div class="program-content" id="ug">
+    <div class="program-slider-wrapper">
+
+        <button class="arrow left" onclick="slideCards('ug', -1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="program-slider">
+            <div class="program-row" id="ug-row">
+            <div class="program-card">
+               <i class="fas fa-gears"></i>
+                <h3>Engineering</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-flask-vial"></i>
+                <h3>Science</h3>
+            </div>
+
+            <div class="program-card">
+              <i class="fas fa-chart-line"></i>
+                <h3>Commerce and Management</h3>
+            </div>
+
+            <div class="program-card">
+               <i class="fas fa-user-nurse"></i>
+                <h3>Nursing</h3>
+            </div>
+              <div class="program-card">
+              <i class="fas fa-stethoscope"></i>
+                <h3>MBBS</h3>
+            </div>
+
+            <div class="program-card">
+              <i class="fas fa-leaf"></i>
+                <h3>Ayurveda</h3>
+            </div>
+              <div class="program-card">
+               <i class="fas fa-mortar-pestle"></i>
+                <h3>Homeopathy</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-pills"></i>
+                <h3>Pharmacy</h3>
+            </div>
+              <div class="program-card">
+               <i class="fas fa-scale-balanced"></i>
+                <h3>Law</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-palette"></i>
+                <h3>Arts</h3>
+            </div>
+              <div class="program-card">
+              <i class="fas fa-laptop-code"></i>
+                <h3>IT & CS</h3>
+            </div>
+
+            <div class="program-card">
+                 <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Education</h3>
+            </div>
+              <div class="program-card">
+               <i class="fas fa-hand-holding-medical"></i>
+                <h3>Physiotherapy</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-pen-ruler"></i>
+                <h3>Design and Communication</h3>
+            </div>
+
+       </div>
+        </div>
+
+        <button class="arrow right" onclick="slideCards('ug', 1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+</div>
+    <!-- PG Programs -->
+ <div class="program-content" id="pg">
+    <div class="program-slider-wrapper">
+
+        <button class="arrow left" onclick="slideCards('pg', -1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="program-slider">
+            <div class="program-row" id="pg-row">
+            <div class="program-card">
+                <i class="fas fa-gears"></i>
+                <h3>Engineering</h3>
+            </div>
+
+            <div class="program-card">
+               <i class="fas fa-gears"></i>
+                <h3>Nursing</h3>
+            </div>
+              <div class="program-card">
+              <i class="fas fa-chart-line"></i>
+                <h3>Commerce and Management</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>MBBS</h3>
+            </div>
+              <div class="program-card">
+               <i class="fas fa-pills"></i>
+                <h3>Pharmacy</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>Law</h3>
+            </div>
+              <div class="program-card">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>Arts and Humanities</h3>
+            </div>
+
+            <div class="program-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>IT</h3>
+            </div>
+      </div>
+        </div>
+
+        <button class="arrow right" onclick="slideCards('pg', 1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+</div>
+    <!-- Certificate Programs -->
+      <div class="program-content" id="Certificate">
+        <div class="program-slider-wraper">
+            <div class="program-slider">
+                <div class="program-row">
+                    <div class="program-card">
+                        <i class="fas fa-spa"></i>
+                        <h3>Panchkarma Therapist</h3>
+                    </div>
+                    <div class="program-card">
+                        <i class="fas fa-person-praying"></i>
+                        <h3>Yoga</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PhD Programs -->
+<div class="program-content" id="phd">
+    <div class="program-slider-wrapper">
+
+        <button class="arrow left" onclick="slideCards('phd', -1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="program-slider">
+            <div class="program-row" id="phd-row">
+            <div class="program-card">
+                <i class="fas fa-gears"></i>
+                <h3>Engineering</h3>
+            </div>
+             <div class="program-card">
+               <i class="fas fa-book-open-reader"></i>
+                <h3>Arts and Humanities</h3>
+            </div>
+             <div class="program-card">
+                 <i class="fas fa-pills"></i>
+                <h3>Pharmacy</h3>
+            </div>
+             <div class="program-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>IT & CS</h3>
+            </div>
+             <div class="program-card">
+                <i class="fas fa-user-nurse"></i>
+                <h3>Nursing</h3>
+            </div> <div class="program-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Education</h3>
+            </div>
+             <div class="program-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Ayurveda</h3>
+            </div> <div class="program-card">
+               <i class="fas fa-microscope"></i>
+                <h3>Science</h3>
+            </div>
+             <div class="program-card">
+               <i class="fas fa-mortar-pestle"></i>
+                <h3>Homeopathy</h3>
+            </div> <div class="program-card">
+               <i class="fas fa-stethoscope"></i>
+                <h3>Medicine</h3>
+            </div>
+    </div>
+        </div>
+
+        <button class="arrow right" onclick="slideCards('phd', 1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+</div>
+</section>
+
+
+<!-- ================= ACCREDITATION AUTO SLIDER ================= -->
+<section class="accreditation-section">
+    <h2>ACCREDITATION AND RECOGNITION</h2>
+
+    <div class="logo-slider">
+        <div class="logo-track">
+            <div class="logo-item"><img src="101.png" alt="UGC"><p>University Grants Commission</p></div>
+            <div class="logo-item"><img src="2023.png" alt="Govt Gujarat"><p>Education Department Govt. of Gujarat</p></div>
+            <div class="logo-item"><img src="2023.png" alt="MoE"><p>Ministry of Education</p></div>
+            <div class="logo-item"><img src="204.png" alt="AICTE"><p>All India Council for Technical Education</p></div>
+            <div class="logo-item"><img src="205.png" alt="BCI"><p>Bar Council of India</p></div>
+            <div class="logo-item"><img src="106.png" alt="PCI"><p>Pharmacy Council of India</p></div>
+            <div class="logo-item"><img src="207.png" alt="Indian Nursing Council"><p>Indian Nursing Council</p> </div>
+            <div class="logo-item"><img src="108.png" alt="National Commission for Indian System of Medicine"><p>National Commission for Indian System of Medicine</p> </div>
+            <div class="logo-item"><img src="109.png" alt="National Council For Teacher Education"><p>National Council For Teacher Education</p></div>
+            <div class="logo-item"><img src="110.png" alt="National Commission for Homeopathy"><p>National Commission for Homeopathy</p></div>
+            <div class="logo-item"><img src="211.png" alt="Association of Indian Universities"><p>Association of Indian Universities</p></div>
+            <div class="logo-item"><img src="112.png" alt="National Medical Commission India"><p>National Medical Commission India</p></div>
+            <div class="logo-item"><img src="213.png" alt="Gujarat State Council For Physiotherapy"><p>Gujarat State Council For Physiotherapy</p></div>
+
+
+
+            <div class="logo-item"><img src="101.png" alt="UGC"><p>University Grants Commission</p></div>
+            <div class="logo-item"><img src="2023.png" alt="Govt Gujarat"><p>Education Department Govt. of Gujarat</p></div>
+            <div class="logo-item"><img src="2023.png" alt="MoE"><p>Ministry of Education</p></div>
+            <div class="logo-item"><img src="204.png" alt="AICTE"><p>All India Council for Technical Education</p></div>
+            <div class="logo-item"><img src="205.png" alt="BCI"><p>Bar Council of India</p></div>
+            <div class="logo-item"><img src="106.png" alt="PCI"><p>Pharmacy Council of India</p></div>
+            <div class="logo-item"><img src="207.png" alt="Indian Nursing Council"><p>Indian Nursing Council</p> </div>
+            <div class="logo-item"><img src="108.png" alt="National Commission for Indian System of Medicine"><p>National Commission for Indian System of Medicine</p> </div>
+            <div class="logo-item"><img src="109.png" alt="National Council For Teacher Education"><p>National Council For Teacher Education</p></div>
+            <div class="logo-item"><img src="110.png" alt="National Commission for Homeopathy"><p>National Commission for Homeopathy</p></div>
+            <div class="logo-item"><img src="211.png" alt="Association of Indian Universities"><p>Association of Indian Universities</p></div>
+            <div class="logo-item"><img src="112.png" alt="National Medical Commission India"><p>National Medical Commission India</p></div>
+            <div class="logo-item"><img src="213.png" alt="Gujarat State Council For Physiotherapy"><p>Gujarat State Council For Physiotherapy</p></div>
+
+
+
+        </div>
+    </div>
+</section>
+
+   <!-- ================= FOOTER ================= -->
+<footer class="university-footer">
+
+    <div class="footer-container">
+
+        <!-- COLUMN 1 : LOGO + CONTACT -->
+        <div class="footer-col">
+            <img src="university.png" class="footer-logo" alt="University Logo">
+
+            <div class="contact-item">
+                📞 +91-63576 75561/2/3,18002037800
+            </div>
+
+            <div class="contact-item">
+                📍 Shree Swaminarayan Vishwamangal Gurukul,<br>
+                Ahmedabad-Mehsana Highway, At & Po-Saij,<br>
+                Kalol, Dist. Gandhinagar - 382725, Gujarat
+            </div>
+
+            <div class="contact-item">
+                ✉ info@swaminarayanuniversity.ac.in
+            </div>
+        </div>
+
+        <!-- COLUMN 2 : QUICK LINKS -->
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Terms Of Service</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Update News</a></li>
+            </ul>
+        </div>
+
+        <!-- COLUMN 3 : CAMPUS -->
+        <div class="footer-col">
+            <h3>Our Campus</h3>
+            <ul>
+                <li><a href="#">Campus Safety</a></li>
+                <li><a href="#">Student Activities</a></li>
+                <li><a href="#">Academic Department</a></li>
+                <li><a href="#">Planning & Administration</a></li>
+                <li><a href="#">Office Of The Chancellor</a></li>
+                <li><a href="#">Facility Services</a></li>
+            </ul>
+        </div>
+
+        <!-- COLUMN 4 : ADMISSION -->
+        <div class="footer-col">
+            <h3>Admission Enquiry</h3>
+            <p>Scan the QR Code for Admission Enquiry</p>
+            <img src="qr.png" class="qr-code" alt="QR Code">
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Swaminarayan University | All Rights Reserved.
+    </div>
+
+</footer>
+
+<script>
+const tabs = document.querySelectorAll('.program-tab');
+const contents = document.querySelectorAll('.program-content');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+
+        // Remove active from all tabs
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Hide all content
+        contents.forEach(content => content.classList.remove('active'));
+
+        // Show selected content
+        const selected = document.getElementById(tab.dataset.tab);
+        selected.classList.add('active');
+    });
+});
+
+
+
+/* ================= FACULTY SLIDER FUNCTIONALITY ================= */
+let facultyPosition = 0;
+
+function moveSlider(direction) {
+    // Prevent button sliding on mobile/tablet
+    if (window.innerWidth <= 992) return;
+
+    const row = document.getElementById("facultySlider");
+    const cards = row.querySelectorAll(".faculty-card");
+    if (!cards.length) return;
+
+    const cardWidth = cards[0].offsetWidth + 30; // Card width + gap
+
+    const visibleCards = window.innerWidth > 992 ? 4 : 2;
+    const maxIndex = cards.length - visibleCards;
+
+    facultyPosition += direction;
+
+    if (facultyPosition < 0) facultyPosition = 0;
+    if (facultyPosition > maxIndex) facultyPosition = maxIndex;
+
+    row.style.transform = `translateX(-${facultyPosition * cardWidth}px)`;
+}
+
+
+
+
+/* ================= PROGRAM SLIDER STATE ================= */
+let sliderPositions = {
+    all: 0,
+    diploma: 0, // Added
+    ug: 0,
+    pg: 0,
+    Certificate: 0, // Added
+    phd: 0
+};
+
+// Update the slideCards function to ignore mobile touch areas
+function slideCards(sectionId, direction) {
+    if (window.innerWidth <= 992) return; // Ignore JS logic on mobile
+
+    const row = document.getElementById(sectionId + "-row");
+    if (!row) return;
+
+    const cards = row.querySelectorAll('.program-card');
+    const cardWidth = cards[0].offsetWidth + 30; 
+
+    const visibleCards = window.innerWidth > 1200 ? 4 : 2;
+    const maxIndex = Math.max(0, cards.length - visibleCards);
+
+    sliderPositions[sectionId] += direction;
+
+    if (sliderPositions[sectionId] < 0) sliderPositions[sectionId] = 0;
+    if (sliderPositions[sectionId] > maxIndex) sliderPositions[sectionId] = maxIndex;
+
+    row.style.transform = `translateX(-${sliderPositions[sectionId] * cardWidth}px)`;
+}
+
+
+
+function showProgram(id, el) {
+    // Reset all tabs and content
+    document.querySelectorAll('.program-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+    // Activate selected
+    const selectedContent = document.getElementById(id);
+    if (selectedContent) selectedContent.classList.add('active');
+    el.classList.add('active');
+
+    // Mobile specific: Center the clicked tab in the scroll view
+    el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+    // Reset slider positions for the active section
+    if (sliderPositions[id] !== undefined) {
+        const row = document.getElementById(id + "-row");
+        if (row) row.style.transform = `translateX(0)`;
+        sliderPositions[id] = 0;
+        
+        // Reset the horizontal scroll of the cards container
+        const container = document.querySelector(`#${id} .program-slider`);
+        if (container) container.scrollLeft = 0;
+    }
+}
+</script>
+
+</body>
+</html>     
